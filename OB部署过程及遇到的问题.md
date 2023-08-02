@@ -42,7 +42,7 @@
 * 进行构建`make -j observer`
 * 查看构建产物`stat src/observer/observer`
 * 替换observer(替换前最好先备份原版的observer）   
-`cp /ob/oceanbase-master/build_debug/src/observer/observer /root/.obd/repository/oceanbase-ce/4.1.0.0/42611dc51ca9bb28f36e60e4406ceea4a74914c7/bin/observer`
+`cp ${ob source dir}/build_debug/src/observer/observer /root/.obd/repository/oceanbase-ce/${version}/${sequence}/bin/observer`
 * 重新启动oceanbase数据库`obd cluster start obtest`
 * 连接数据库`obclient -h<IP> -P<PORT> -uroot@sys -p`
 
