@@ -73,6 +73,7 @@ ALTER SYSTEM SET enable_syslog_recycle = true;
 
 附obcluster配置文件：
 distribute-with-obproxy.yaml
+```yaml
 user:
   port: 23
 oceanbase-ce:
@@ -137,3 +138,5 @@ obproxy:
     enable_cluster_checkout: False
     skip_proxy_sys_private_check: True
     enable_strict_kernel_realease: False
+```
+
