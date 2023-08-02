@@ -64,7 +64,6 @@
 * 重启ssh服务 `service sshd restart`
 * 查看ssh服务状态 `service sshd status`
 * 在VScode中安装拓展程序Remote-SSH，修改config文件，连接docker
-![1690963863420](https://github.com/lovelynewlife/oceanbase/assets/100759349/985c99f9-61a1-4ed8-9c39-f2965b0e7cf3)
 
 # 可能遇到的问题
 1. python编译时openssl模块失败->numpy库下载失败
