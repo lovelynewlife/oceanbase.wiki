@@ -62,7 +62,7 @@
 * 查看ssh服务状态 `service sshd status`
 * 在VScode中安装拓展程序，修改config文件，连接docker
 
-# 遇到的问题：
+# 可能遇到的问题
 1. python编译时openssl模块失败->numpy库下载失败
 ![1690894000263-2fbdd4ba-0f04-4b85-b988-d4d3c52ab265](https://github.com/lovelynewlife/oceanbase/assets/100759349/bd075525-2418-41bb-81bf-b460e9faea33)
 解决方案：可能需要手动下载并编译更新版本的openssl
