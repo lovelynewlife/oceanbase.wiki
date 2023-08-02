@@ -1,0 +1,84 @@
+# 第一步：构建docker容器
+* 创建容器 `docker run -itd --name basic -d centos:7`
+* 进入容器 `docker exec -it base /bin/bash`
+* 安装常用工具 net-tools, vim, openssh-server, iproute, zip, unzip
+* 安装编译工具 git wget rpm* cpio make glibc-devel glibc-headers binutils
+* 下载gcc `yum install -y gcc gcc-c++ make automake`
+* 下载cmake `yum install cmake`
+
+# 第二步：编译python
+* 下载python3.11源码并传输到容器内，解压
+* 切换目录`cd Python-3.11.4`
+* 配置编译选项  
+`./configure --prefix=/usr/local/python311 --enable-shared --enable-optimizations --with-openssl=/usr/local/openssl`  
+--prefix=/usr/local/python311 指定安装路径 --enable-optimizations 使用优化版本 --enable-shared 创建动态链接库（**必须有**）--with-openssl（指定openssl库安装所在的目录）
+* 编译 `make -j`
+* 安装 `make install`
+* 创建软链接 `ln -s /usr/local/python311/bin/python3 /usr/bin/python3`
+* 安装numpy库 `python3 -m pip install numpy`
+
+# 第三步：部署ob
+参考文档：[OceanBase官方文档](https://www.oceanbase.com/docs/community-obd-cn-10000000001690026)
+* 下载all-in-one安装包，传输到容器中
+*  解压并安装  
+`tar -xzf oceanbase-all-in-one-*.tar.gz`  
+`cd oceanbase-all-in-one/bin/`  
+`./install.sh`  
+`source ~/.oceanbase-all-in-one/bin/env.sh`
+* 部署 oceanbase 数据库  
+`obd cluster deploy obtest -c all-components.yaml` -c后面选择合适的配置文件（~/.oceanbase-all-in-one/conf下）
+* 启动 oceanbase 数据库 `obd cluster start obtest`
+* 查看 OBD 管理的集群列表 `obd cluster list`
+* 查看 obtest 集群状态 `obd cluster display obtest`
+* 连接 oceanbase 数据库  
+`obclient -h<IP> -P<PORT> -uroot@sys -p` （这条命令会在启动数据库后提供）  
+进入sql命令行，则连接成功
+* 停止运行中的集群`obd cluster stop obtest`
+
+# 第四步：编译ob源码
+* 下载oceanbase4.1源代码并传输到容器中，解压
+* 编译`bash build.sh debug --init --make`
+* 进入生成的debug构建目录`sh build.sh debug`
+* 进行构建`make -j observer`
+* 查看构建产物`stat src/observer/observer`
+* 替换observer(替换前最好先备份原版的observer）   
+`cp /ob/oceanbase-master/build_debug/src/observer/observer /root/.obd/repository/oceanbase-ce/4.1.0.0/42611dc51ca9bb28f36e60e4406ceea4a74914c7/bin/observer`
+* 重新启动oceanbase数据库`obd cluster start obtest`
+* 连接数据库`obclient -h<IP> -P<PORT> -uroot@sys -p`
+
+# 第五步：准备VScode开发环境
+参考文档：[VScode远程连接docker容器](https://blog.csdn.net/weixin_43287494/article/details/120221470)
+* 提交镜像`docker commit basic ob:basic_v0.1`
+* 保存镜像`docker save ob:basic_v0.1 -o basic_v0.1.tar.gz`
+* 导入镜像`docker load basic_v0.1.tar.gz`
+* 启动进行端口映射的容器  
+`docker run -d -p 3022:22 --name ob4.1 -m 64G --privileged=true ob:basic_v0.1 /sbin/init "while true;do echo hello world;sleep 10;done"`  
+对外暴露的端口为3022
+* 进入容器`docker exec -it ob4.1 /bin/bash`
+* 修改配置文件`vim /etc/ssh/sshd_config`  
+添加一行 `PermitRootLogin yes`
+* 设置root密码 `passwd`
+* 重启ssh服务 `service sshd restart`
+* 查看ssh服务状态 `service sshd status`
+* 在VScode中安装拓展程序，修改config文件，连接docker
+
+# 遇到的问题：
+1. python编译时openssl模块失败->numpy库下载失败
+![1690894000263-2fbdd4ba-0f04-4b85-b988-d4d3c52ab265](https://github.com/lovelynewlife/oceanbase/assets/100759349/bd075525-2418-41bb-81bf-b460e9faea33)
+解决方案：可能需要手动下载并编译更新版本的openssl
+
+2. 更换observer后启动obtest实例失败  
+参考文档：[error while loading shared libraries: libpython3.7m.so.1.0: cannot open shared object file](https://blog.csdn.net/nibonnn/article/details/103999157)
+![1690894089046-6b51476b-9aea-414c-951b-df0c1c44f2cd](https://github.com/lovelynewlife/oceanbase/assets/100759349/e9637a5a-9ced-411d-bf50-a67a9b00a6ba)
+原因：编译安装完成后，没有将python311/lib下的文件放入默认库/usr/lib或/lib中，导致初始化时无法加载库文件。  
+解决方案：  
+添加库的配置信息，将python/lib的绝对路径（/usr/local/python311/lib），添加至conf文件中。  
+切换至/etc/ld.so.conf.d目录下，打开python3.conf文件:  
+`cd /etc/ld.so.conf.d`  
+`vim python3.conf`  
+进入vim，将/usr/local/python311/lib作为一行插入，保存退出。  
+运行ldconfig命令：`ldconfig`
+
+
+
+
