@@ -26,7 +26,10 @@
 `./install.sh`  
 `source ~/.oceanbase-all-in-one/bin/env.sh`
 * 部署 oceanbase 数据库  
-`obd cluster deploy obtest -c all-components.yaml` -c后面选择合适的配置文件（~/.oceanbase-all-in-one/conf下）
+`obd cluster deploy obtest -c new.yaml`  
+-c参数选择合适的配置文件（所有配置文件在~/.oceanbase-all-in-one/conf目录下）
+这里创建了一个新的适合环境的配置文件
+[new.yaml](https://github.com/lovelynewlife/oceanbase/files/12237666/edit-config.txt)
 * 启动 oceanbase 数据库 `obd cluster start obtest`
 * 查看 OBD 管理的集群列表 `obd cluster list`
 * 查看 obtest 集群状态 `obd cluster display obtest`
@@ -60,7 +63,8 @@
 * 设置root密码 `passwd`
 * 重启ssh服务 `service sshd restart`
 * 查看ssh服务状态 `service sshd status`
-* 在VScode中安装拓展程序，修改config文件，连接docker
+* 在VScode中安装拓展程序Remote-SSH，修改config文件，连接docker
+![1690963863420](https://github.com/lovelynewlife/oceanbase/assets/100759349/985c99f9-61a1-4ed8-9c39-f2965b0e7cf3)
 
 # 可能遇到的问题
 1. python编译时openssl模块失败->numpy库下载失败
