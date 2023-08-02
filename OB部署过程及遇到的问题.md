@@ -37,7 +37,7 @@
 
 # 第四步：编译ob源码
 * 下载oceanbase4.1源代码并传输到容器中，解压
-* 编译`bash build.sh debug --init --make`
+* 编译`bash build.sh debug --init --make -j`
 * 进入生成的debug构建目录`sh build.sh debug`
 * 进行构建`make -j observer`
 * 查看构建产物`stat src/observer/observer`
