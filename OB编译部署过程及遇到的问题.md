@@ -6,6 +6,11 @@
 * 下载gcc `yum install -y gcc gcc-c++ make automake`
 * 下载cmake `yum install cmake`
 
+on ubuntu 20.04
+```bash
+sudo apt-get install git wget rpm rpm2cpio cpio make build-essential binutils m4 libtinfo5
+```
+
 # 第二步：编译python
 * 下载python3.11源码并传输到容器内，解压
 * 切换目录`cd Python-3.11.4`
