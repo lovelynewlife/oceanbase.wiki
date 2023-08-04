@@ -70,6 +70,20 @@ sudo apt-get install git wget rpm rpm2cpio cpio make build-essential binutils m4
 * 查看ssh服务状态 `service sshd status`
 * 在VScode中安装拓展程序Remote-SSH，修改config文件，连接docker
 
+vscode cmake extension 设置：
+```json
+{
+    "cmake.cmakePath": "${workspaceFolder}/deps/3rd/usr/local/oceanbase/devtools/bin/cmake",
+    "cmake.parallelJobs": 4,
+    "cmake.generator": "Unix Makefiles",
+     "cmake.buildDirectory": "${workspaceFolder}/build_debug",
+    "cmake.configureArgs": [
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DOB_USE_LLD=ON"
+    ]
+}
+```
+
 # 可能遇到的问题
 1. python编译时openssl模块失败->numpy库下载失败
 ![1690894000263-2fbdd4ba-0f04-4b85-b988-d4d3c52ab265](https://github.com/lovelynewlife/oceanbase/assets/100759349/bd075525-2418-41bb-81bf-b460e9faea33)
