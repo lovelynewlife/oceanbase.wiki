@@ -16,7 +16,7 @@ e.g. [init:] message.
 ### CODE REVIEW
 1. Create a new branch.
 2. Push it to the remote. (better do "rebase" before pushing)
-3. Open a new pull request to ask to merge this new branch to master branch.
+3. Open a new pull request to ask to merge this new branch to dev4.1_main branch.
 4. Do Code review and merge code.
 
 ## Conduct of code
