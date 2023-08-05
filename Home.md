@@ -25,7 +25,7 @@ Mostly follow Oceanbase's conduct of code.
 see: https://www.oceanbase.com/docs/community-code-style-cn-10000000000018872
 
 ## Link
-### OB develop doc:
+### OB develop doc
 https://www.oceanbase.com/docs/community-developer-quickstart-10000000000627360
 
 https://www.oceanbase.com/docs/community-developer-advance-10000000000627369
