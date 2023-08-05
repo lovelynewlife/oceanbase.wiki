@@ -1,7 +1,6 @@
 # Oceanbase with Model UDF extension wiki
 Hello Everyone!
 
-----
 It is Python UDF extension for Oceanbase currently.
 ## Conduct of git commit
 ### COMMIT MESSAGE
