@@ -8,7 +8,7 @@
 
 on ubuntu 20.04
 ```bash
-sudo apt-get install git wget rpm rpm2cpio cpio make build-essential binutils m4 libtinfo5
+sudo apt-get install git wget rpm rpm2cpio cpio make build-essential binutils m4 libtinfo5 libaio1
 ```
 
 # 第二步：编译python
