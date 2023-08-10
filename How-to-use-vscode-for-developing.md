@@ -130,42 +130,42 @@
             ],
             "sourceFileMap": {
                 "./build_debug/src/observer/./src/observer/omt": {
-                    "editorPath": "/ob/oceanbase_PyUdf-OB4.1_PyUdf/src/observer/omt"
+                    "editorPath": "${workspaceFolder}/src/observer/omt"
                 },
                 "./build_debug/src/sql/parser/./src/sql/parser": {
-                    "editorPath": "/ob/oceanbase_PyUdf-OB4.1_PyUdf/src/sql/parser",
+                    "editorPath": "${workspaceFolder}/src/sql/parser",
                     "useForBreakpoints": true
                 },
                 "./build_debug/src/sql/./src/sql": {
-                    "editorPath": "/ob/oceanbase_PyUdf-OB4.1_PyUdf/src/sql",
+                    "editorPath": "${workspaceFolder}/src/sql",
                     "useForBreakpoints": true
                 },
                 "./build_debug/src/sql/engine/expr/./src/sql/engine/expr": {
-                    "editorPath": "/ob/oceanbase_PyUdf-OB4.1_PyUdf/src/sql/engine/expr",
+                    "editorPath": "${workspaceFolder}/src/sql/engine/expr",
                     "useForBreakpoints": true
                 },
                 "./build_debug/src/storage/./src/storage": {
-                    "editorPath": "/ob/oceanbase_PyUdf-OB4.1_PyUdf/src/storage",
+                    "editorPath": "${workspaceFolder}/src/storage",
                     "useForBreakpoints": true
                 },
                 "./build_debug/src/observer/./src/observer/mysql": {
-                    "editorPath": "/ob/oceanbase_PyUdf-OB4.1_PyUdf/src/observer/mysql",
+                    "editorPath": "${workspaceFolder}/src/observer/mysql",
                     "useForBreakpoints": true
                 },
                 "./build_debug/deps/oblib/src/rpc/./deps/oblib/src/rpc/": {
-                    "editorPath": "/ob/oceanbase_PyUdf-OB4.1_PyUdf/deps/oblib/src/rpc/",
+                    "editorPath": "${workspaceFolder}/deps/oblib/src/rpc/",
                     "useForBreakpoints": true
                 },
                 "./build_debug/src/observer/./deps/oblib/src/lib/allocator/": {
-                    "editorPath": "/ob/oceanbase_PyUdf-OB4.1_PyUdf/deps/oblib/src/lib/allocator",
+                    "editorPath": "${workspaceFolder}/deps/oblib/src/lib/allocator",
                     "useForBreakpoints": true
                 },
                 "./build_debug/deps/oblib/src/lib/./deps/oblib/src/lib/": {
-                    "editorPath": "/ob/oceanbase_PyUdf-OB4.1_PyUdf/deps/oblib/src/lib",
+                    "editorPath": "${workspaceFolder}/deps/oblib/src/lib",
                     "useForBreakpoints": true
                 },
                 "./build_debug/src/storage/./src/sql/engine/basic": {
-                    "editorPath": "/ob/oceanbase_PyUdf-OB4.1_PyUdf/src/sql/engine/basic",
+                    "editorPath": "${workspaceFolder}/src/sql/engine/basic",
                     "useForBreakpoints": true
                 }
             }
