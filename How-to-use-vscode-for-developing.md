@@ -1,5 +1,4 @@
-# How to use vscode for developing
-如何使用vscode进行开发和调试
+# 如何使用vscode进行开发和调试
 ## vscode插件
 参考插件：
 
@@ -108,6 +107,7 @@
 ```
 ## Cmake Tools的UI使用
 ![image](https://github.com/lovelynewlife/oceanbase/assets/46183740/4383d060-d4f5-44d8-bf0c-a3d15b555b8d)
-
+* 上方为功能区;
+* 下方为调试入口，右边选择target.
 ## 参考文档
 [Cmake Tools](https://github.com/microsoft/vscode-cmake-tools/blob/main/docs/README.md)
