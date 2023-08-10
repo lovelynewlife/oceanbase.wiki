@@ -108,4 +108,4 @@
 ![image](https://github.com/lovelynewlife/oceanbase/assets/46183740/4383d060-d4f5-44d8-bf0c-a3d15b555b8d)
 
 ## 参考文档
-CMake Tools: `https://github.com/microsoft/vscode-cmake-tools/blob/main/docs/README.md`
+[Cmake Tools](https://github.com/microsoft/vscode-cmake-tools/blob/main/docs/README.md)
