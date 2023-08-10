@@ -185,6 +185,12 @@
     ]
 }
 ```
+## Ad-hoc Debug例程
+如果想通过写Debug历程验证一些东西可以使用此方法：
+1. 在某个源码文件夹添加新的源码文件
+![image](https://github.com/lovelynewlife/oceanbase/assets/46183740/c857c80e-4746-466a-ac8f-cb91e5f17e06)
+2. 在对应文件夹下Cmake文件中添加编译目标
+![image](https://github.com/lovelynewlife/oceanbase/assets/46183740/9ad81fa8-ca2b-42cd-9de6-eafa6ce62d2f)
 ## Cmake Tools的UI使用
 ![image](https://github.com/lovelynewlife/oceanbase/assets/46183740/4383d060-d4f5-44d8-bf0c-a3d15b555b8d)
 * 上方为功能区;
