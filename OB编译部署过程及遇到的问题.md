@@ -46,7 +46,7 @@ sudo apt-get install git wget rpm rpm2cpio cpio make build-essential binutils m4
 
 # 第四步：编译ob源码
 * 下载oceanbase4.1源代码并传输到容器中，解压
-* 编译`bash build.sh debug --init --make -j`
+* 编译`bash build.sh debug --init --make -j N`
 (注：`-j N`中N为编译过程中启用的线程数，应cpu核数较多时应加以限制，否则可能因内存不足导致编译失败)
 * 进入生成的debug构建目录`cd build_debug`
 * 进行构建`make -j observer`
@@ -129,7 +129,7 @@ echo "source /opt/rh/devtoolset-9/enable" >> ~/.bash_profile
 source /opt/rh/devtoolset-9/enable
 ```
 
-3. 编译python源码时显示zlib ffi.h不可用
+4. 编译python源码时显示zlib ffi.h不可用
 
 ![image](https://github.com/lovelynewlife/oceanbase/assets/64165279/b0145162-90b7-4439-8f29-38fbf3f0530f)
 解决方案：安装libffi-devel zlib-devel
