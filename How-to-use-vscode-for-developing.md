@@ -2,7 +2,9 @@
 如何使用vscode进行开发和调试
 ## vscode插件
 参考插件：
+
 ![image](https://github.com/lovelynewlife/oceanbase/assets/46183740/a1dcdbbd-e215-42a2-88f0-9b672cb6fc95)
+
 以下设置基于这些插件。
 ## c/c++, cmake设置
 参考.vscode/setting.json
