@@ -105,6 +105,85 @@
     ]
 }
 ```
+
+## 以下设置对observer进程进行debug
+```json
+{
+    "version": "0.2.0",
+    "configurations": [
+    
+        {
+            "name": "(gdb) Attach",
+            "type": "cppdbg",
+            "request": "attach",
+            "program": "/root/.obd/repository/oceanbase-ce/4.1.0.1/oceanbase-ce/bin/observer",
+            "processId": "${input:FindPID}",
+            "MIMode": "gdb",
+            "miDebuggerPath": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+            "sourceFileMap": {
+                "./build_debug/src/observer/./src/observer/omt": {
+                    "editorPath": "/ob/oceanbase_PyUdf-OB4.1_PyUdf/src/observer/omt"
+                },
+                "./build_debug/src/sql/parser/./src/sql/parser": {
+                    "editorPath": "/ob/oceanbase_PyUdf-OB4.1_PyUdf/src/sql/parser",
+                    "useForBreakpoints": true
+                },
+                "./build_debug/src/sql/./src/sql": {
+                    "editorPath": "/ob/oceanbase_PyUdf-OB4.1_PyUdf/src/sql",
+                    "useForBreakpoints": true
+                },
+                "./build_debug/src/sql/engine/expr/./src/sql/engine/expr": {
+                    "editorPath": "/ob/oceanbase_PyUdf-OB4.1_PyUdf/src/sql/engine/expr",
+                    "useForBreakpoints": true
+                },
+                "./build_debug/src/storage/./src/storage": {
+                    "editorPath": "/ob/oceanbase_PyUdf-OB4.1_PyUdf/src/storage",
+                    "useForBreakpoints": true
+                },
+                "./build_debug/src/observer/./src/observer/mysql": {
+                    "editorPath": "/ob/oceanbase_PyUdf-OB4.1_PyUdf/src/observer/mysql",
+                    "useForBreakpoints": true
+                },
+                "./build_debug/deps/oblib/src/rpc/./deps/oblib/src/rpc/": {
+                    "editorPath": "/ob/oceanbase_PyUdf-OB4.1_PyUdf/deps/oblib/src/rpc/",
+                    "useForBreakpoints": true
+                },
+                "./build_debug/src/observer/./deps/oblib/src/lib/allocator/": {
+                    "editorPath": "/ob/oceanbase_PyUdf-OB4.1_PyUdf/deps/oblib/src/lib/allocator",
+                    "useForBreakpoints": true
+                },
+                "./build_debug/deps/oblib/src/lib/./deps/oblib/src/lib/": {
+                    "editorPath": "/ob/oceanbase_PyUdf-OB4.1_PyUdf/deps/oblib/src/lib",
+                    "useForBreakpoints": true
+                },
+                "./build_debug/src/storage/./src/sql/engine/basic": {
+                    "editorPath": "/ob/oceanbase_PyUdf-OB4.1_PyUdf/src/sql/engine/basic",
+                    "useForBreakpoints": true
+                }
+            }
+        }
+    ],
+    "inputs": [
+        {
+            "id": "FindPID",
+            "type": "command",
+            "command": "shellCommand.execute",
+            "args": {
+                "command": "ps -aux | grep /bin/observer | grep -v grep | awk '{print $2}'",
+                "description": "Select your observer PID",
+                "useFirstResult": true,
+            }
+        }
+    ]
+}
+```
 ## Cmake Tools的UI使用
 ![image](https://github.com/lovelynewlife/oceanbase/assets/46183740/4383d060-d4f5-44d8-bf0c-a3d15b555b8d)
 * 上方为功能区;
