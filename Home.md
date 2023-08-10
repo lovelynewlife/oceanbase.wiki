@@ -11,7 +11,7 @@ It is Python UDF extension for Oceanbase currently.
 * doc: adding doc files.
 * chore: other misc things, like refine the directory structure.
 
-e.g. [init:] message.
+e.g. init: message.
 
 ### CODE REVIEW
 1. Create a new branch.
