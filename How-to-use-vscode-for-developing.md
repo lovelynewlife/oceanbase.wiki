@@ -106,7 +106,8 @@
 }
 ```
 
-## 以下设置对observer进程进行debug
+## 跟踪observer进程
+使用attach request
 ```json
 {
     "version": "0.2.0",
