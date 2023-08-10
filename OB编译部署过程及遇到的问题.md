@@ -2,7 +2,7 @@
 * 创建容器 `docker run -itd --name basic -d centos:7`
 * 进入容器 `docker exec -it base /bin/bash`
 * 安装常用工具 net-tools, vim, openssh-server, iproute, zip, unzip
-* 安装编译工具 git wget rpm* cpio make glibc-devel glibc-headers binutils
+* 安装编译工具 git wget rpm* cpio make glibc-devel glibc-headers binutils m4
 * 下载gcc `yum install -y gcc gcc-c++ make automake`
 * 下载cmake `yum install cmake`
 
@@ -12,7 +12,8 @@ sudo apt-get install git wget rpm rpm2cpio cpio make build-essential binutils m4
 ```
 
 # 第二步：编译python
-* 下载python3.11源码并传输到容器内，解压
+* 下载python3.11源码并传输到容器内 `wget https://www.python.org/ftp/python/3.11.4/Python-3.11.4.tgz`
+* 解压 `tar -zxvf Python-3.11.4.tgz`
 * 切换目录`cd Python-3.11.4`
 * 配置编译选项  
 `./configure --prefix=/usr/local/python311 --enable-shared --enable-optimizations --with-openssl=/usr/local/openssl`  
@@ -46,7 +47,8 @@ sudo apt-get install git wget rpm rpm2cpio cpio make build-essential binutils m4
 # 第四步：编译ob源码
 * 下载oceanbase4.1源代码并传输到容器中，解压
 * 编译`bash build.sh debug --init --make -j`
-* 进入生成的debug构建目录`sh build.sh debug`
+(注：`-j N`中N为编译过程中启用的线程数，应cpu核数较多时应加以限制，否则可能因内存不足导致编译失败)
+* 进入生成的debug构建目录`cd build_debug`
 * 进行构建`make -j observer`
 * 查看构建产物`stat src/observer/observer`
 * 替换observer(替换前最好先备份原版的observer）   
@@ -58,7 +60,7 @@ sudo apt-get install git wget rpm rpm2cpio cpio make build-essential binutils m4
 参考文档：[VScode远程连接docker容器](https://blog.csdn.net/weixin_43287494/article/details/120221470)
 * 提交镜像`docker commit basic ob:basic_v0.1`
 * 保存镜像`docker save ob:basic_v0.1 -o basic_v0.1.tar.gz`
-* 导入镜像`docker load basic_v0.1.tar.gz`
+* 导入镜像`docker load -i basic_v0.1.tar.gz`
 * 启动进行端口映射的容器  
 `docker run -d -p 3022:22 --name ob4.1 -m 64G --privileged=true ob:basic_v0.1 /sbin/init "while true;do echo hello world;sleep 10;done"`  
 对外暴露的端口为3022
@@ -87,9 +89,22 @@ vscode cmake extension 设置：
 # 可能遇到的问题
 1. python编译时openssl模块失败->numpy库下载失败
 ![1690894000263-2fbdd4ba-0f04-4b85-b988-d4d3c52ab265](https://github.com/lovelynewlife/oceanbase/assets/100759349/bd075525-2418-41bb-81bf-b460e9faea33)
-解决方案：可能需要手动下载并编译更新版本的openssl
+解决方案：可能需要手动下载并编译更新版本的openssl，可参考 https://www.cnblogs.com/lemon-le/p/13419429.html  
+  
+```
+wget https://www.openssl.org/source/openssl-1.1.1g.tar.gz --no-check-certificate  
+tar -zxvf openssl-1.1.1g.tar.gz  
+cd openssl-1.1.1g/  
+./config --prefix=/usr/local/openssl  
+make  
+make install  
+ln -s /usr/local/openssl/bin/openssl /usr/bin/openssl  
+ln -s /usr/local/openssl/include/openssl /usr/include/openssl  
+echo "/usr/local/openssl/lib" >> /etc/ld.so.conf  
+ldconfig
+``` 
 
-2. 更换observer后启动obtest实例失败  
+2. 更换observer后启动obtest实例失败&python3 pip install numpy失败  
 参考文档：[error while loading shared libraries: libpython3.7m.so.1.0: cannot open shared object file](https://blog.csdn.net/nibonnn/article/details/103999157)
 ![1690894089046-6b51476b-9aea-414c-951b-df0c1c44f2cd](https://github.com/lovelynewlife/oceanbase/assets/100759349/e9637a5a-9ced-411d-bf50-a67a9b00a6ba)
 原因：编译安装完成后，没有将python311/lib下的文件放入默认库/usr/lib或/lib中，导致初始化时无法加载库文件。  
@@ -101,6 +116,24 @@ vscode cmake extension 设置：
 进入vim，将/usr/local/python311/lib作为一行插入，保存退出。  
 运行ldconfig命令：`ldconfig`
 
+3. 编译python源码时导入site module失败  
+ 参考文档：https://github.com/python/cpython/issues/94825
+![image](https://github.com/lovelynewlife/oceanbase/assets/64165279/df01d3d1-fdf0-445f-a989-5b87f0b88979)
+原因：gcc version过低（4.8.5）  
+解决方案：升级gcc到8+  
+```
+yum install centos-release-scl -y
+yum install devtoolset-9-gcc* -y
+scl enable devtoolset-9 bash
+echo "source /opt/rh/devtoolset-9/enable" >> ~/.bash_profile
+source /opt/rh/devtoolset-9/enable
+```
 
+3. 编译python源码时显示zlib ffi.h不可用
+
+![image](https://github.com/lovelynewlife/oceanbase/assets/64165279/b0145162-90b7-4439-8f29-38fbf3f0530f)
+解决方案：安装libffi-devel zlib-devel
+
+`yum install -y libffi-devel zlib-devel`
 
 
