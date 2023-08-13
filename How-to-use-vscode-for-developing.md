@@ -186,7 +186,7 @@
 }
 ```
 ## Ad-hoc Debug例程
-如果想通过写Debug历程验证一些东西可以使用此方法：
+如果想通过写Debug例程验证一些东西可以使用此方法：
 1. 在某个源码文件夹添加新的源码文件
 
 ![image](https://github.com/lovelynewlife/oceanbase/assets/46183740/c857c80e-4746-466a-ac8f-cb91e5f17e06)
