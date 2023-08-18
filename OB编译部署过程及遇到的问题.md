@@ -5,6 +5,7 @@
 * 安装编译工具 git wget rpm* cpio make glibc-devel glibc-headers binutils m4
 * 下载gcc `yum install -y gcc gcc-c++ make automake`
 * 下载cmake `yum install cmake`
+* 下载OB 开发依赖
 
 on centos 7
 ```bash
