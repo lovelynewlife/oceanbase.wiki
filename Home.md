@@ -31,6 +31,8 @@ https://www.oceanbase.com/docs/community-developer-quickstart-10000000000627360
 https://www.oceanbase.com/docs/community-developer-advance-10000000000627369
 
 https://github.com/oceanbase/oceanbase/wiki
+
+https://github.com/oceanbase/oceanbase/wiki/Compile
 ### OB Manual doc
 https://www.oceanbase.com/docs/community-developer-advance-10000000000627369
 ### Maybe helpful material
