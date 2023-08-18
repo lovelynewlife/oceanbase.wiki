@@ -7,3 +7,4 @@ Ubuntu20.04 Environment(Recommended)
 ```bash
 docker pull zcylovelynewlife/ob_env_ubuntu2004
 ```
+统一了all-in-one版本，目前镜像/root目录下已经下载了all-in-one安装包，只需要根据提示安装即可。
