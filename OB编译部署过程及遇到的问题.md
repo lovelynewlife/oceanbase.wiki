@@ -5,6 +5,7 @@
 * 安装编译工具 git wget rpm* cpio make glibc-devel glibc-headers binutils m4
 * 下载gcc `yum install -y gcc gcc-c++ make automake`
 * 下载cmake `yum install cmake`
+
 on centos 7
 ```bash
 yum install git wget rpm* cpio make glibc-devel glibc-headers binutils m4 libaio-devel.x86_64
