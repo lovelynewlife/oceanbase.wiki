@@ -5,5 +5,5 @@ docker pull zcylovelynewlife/ob_env_centos7
 ```
 Ubuntu20.04 Environment(Recommended)
 ```bash
-zcylovelynewlife/ob_env_ubuntu2004
+docker pull zcylovelynewlife/ob_env_ubuntu2004
 ```
