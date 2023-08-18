@@ -1,5 +1,6 @@
 # OB 开发环境docker镜像管理
 安装完成OB开发依赖，Python依赖打包为镜像，pull下来之后直接进行ob源码pull，compile，安装all-in-one部署即可。
+Centos7 Environment
 ```bash
 docker pull zcylovelynewlife/ob_env_centos7:v1
 ```
