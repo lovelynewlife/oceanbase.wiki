@@ -20,7 +20,8 @@ sudo apt-get install git wget rpm rpm2cpio cpio make build-essential binutils m4
 * 切换目录`cd Python-3.11.4`
 * 配置编译选项  
 ```bash
-./configure --prefix=/usr/local/python311 --enable-shared --enable-optimizations --with-openssl=/usr/local/openssl  --prefix=/usr/local/python311``` 
+./configure --prefix=/usr/local/python311 --enable-shared --enable-optimizations --with-openssl=/usr/local/openssl  --prefix=/usr/local/python311
+``` 
 指定安装路径 --enable-optimizations 使用优化版本 --enable-shared 创建动态链接库（**必须有**）--with-openssl（指定openssl库安装所在的目录）
 * 编译 `make -j`
 * 安装 `make install`
