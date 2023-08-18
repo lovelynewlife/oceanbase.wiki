@@ -5,7 +5,10 @@
 * 安装编译工具 git wget rpm* cpio make glibc-devel glibc-headers binutils m4
 * 下载gcc `yum install -y gcc gcc-c++ make automake`
 * 下载cmake `yum install cmake`
-
+on centos 7
+```bash
+yum install git wget rpm* cpio make glibc-devel glibc-headers binutils m4 libtinfo5 libaio-devel.x86_64
+```
 on ubuntu 20.04
 ```bash
 sudo apt-get install git wget rpm rpm2cpio cpio make build-essential binutils m4 libtinfo5 libaio1
@@ -16,8 +19,9 @@ sudo apt-get install git wget rpm rpm2cpio cpio make build-essential binutils m4
 * 解压 `tar -zxvf Python-3.11.4.tgz`
 * 切换目录`cd Python-3.11.4`
 * 配置编译选项  
-`./configure --prefix=/usr/local/python311 --enable-shared --enable-optimizations --with-openssl=/usr/local/openssl`  
---prefix=/usr/local/python311 指定安装路径 --enable-optimizations 使用优化版本 --enable-shared 创建动态链接库（**必须有**）--with-openssl（指定openssl库安装所在的目录）
+```bash
+./configure --prefix=/usr/local/python311 --enable-shared --enable-optimizations --with-openssl=/usr/local/openssl  --prefix=/usr/local/python311``` 
+指定安装路径 --enable-optimizations 使用优化版本 --enable-shared 创建动态链接库（**必须有**）--with-openssl（指定openssl库安装所在的目录）
 * 编译 `make -j`
 * 安装 `make install`
 * 创建软链接 `ln -s /usr/local/python311/bin/python3 /usr/bin/python3`
