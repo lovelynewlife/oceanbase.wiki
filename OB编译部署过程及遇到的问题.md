@@ -7,7 +7,7 @@
 * 下载cmake `yum install cmake`
 on centos 7
 ```bash
-yum install git wget rpm* cpio make glibc-devel glibc-headers binutils m4 libtinfo5 libaio-devel.x86_64
+yum install git wget rpm* cpio make glibc-devel glibc-headers binutils m4 libaio-devel.x86_64
 ```
 on ubuntu 20.04
 ```bash
