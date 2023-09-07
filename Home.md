@@ -1,7 +1,7 @@
 # Oceanbase with Model UDF extension wiki
-Hello Everyone!
-
+OK guys, all eyes on us, here, here, we have an announcement: 
 It is Python UDF extension for Oceanbase currently.
+
 ## Conduct of git commit
 ### COMMIT MESSAGE
 * init: for initial files committing.
