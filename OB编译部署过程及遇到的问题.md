@@ -25,6 +25,7 @@ sudo apt-get install git wget rpm rpm2cpio cpio make build-essential binutils m4
 ./configure --prefix=/usr/local/python311 --enable-shared --with-openssl=/usr/local/openssl
 ``` 
 指定安装路径 --enable-shared 创建动态链接库（**必须有**）--with-openssl（指定openssl库安装所在的目录，未联网环境下可以忽略）
+
 不能使用 --enable-optimizations编译选项，会造成OB内存释放异常。
 
 * 编译 `make -j`
