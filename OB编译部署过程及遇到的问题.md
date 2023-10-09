@@ -34,8 +34,7 @@ sudo apt-get install git wget rpm rpm2cpio cpio make build-essential binutils m4
 `ln -s /usr/local/python311/bin/python3 /usr/bin/python3`
 `ln -s /usr/local/python311/bin/pip3 /usr/bin/pip3`
 * 更改动态链接库的搜索路径
-`vim /etc/ld.so.conf`
-添加 `/usr/local/python311/lib`
+`vim /etc/ld.so.conf`，添加 `/usr/local/python311/lib`
 * 安装numpy库 `python3 -m pip install numpy`
 
 # 第三步：部署ob
