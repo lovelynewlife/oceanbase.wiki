@@ -22,12 +22,19 @@ sudo apt-get install git wget rpm rpm2cpio cpio make build-essential binutils m4
 * 切换目录`cd Python-3.11.4`
 * 配置编译选项  
 ```bash
-./configure --prefix=/usr/local/python311 --enable-shared --enable-optimizations --with-openssl=/usr/local/openssl
+./configure --prefix=/usr/local/python311 --enable-shared --with-openssl=/usr/local/openssl
 ``` 
-指定安装路径 --enable-optimizations 使用优化版本 --enable-shared 创建动态链接库（**必须有**）--with-openssl（指定openssl库安装所在的目录）
+指定安装路径 --enable-shared 创建动态链接库（**必须有**）--with-openssl（指定openssl库安装所在的目录，未联网环境下可以忽略）
+不能使用 --enable-optimizations编译选项，会造成OB内存释放异常。
+
 * 编译 `make -j`
 * 安装 `make install`
-* 创建软链接 `ln -s /usr/local/python311/bin/python3 /usr/bin/python3`
+* 创建软链接
+`ln -s /usr/local/python311/bin/python3 /usr/bin/python3`
+`ln -s /usr/local/python311/bin/pip3 /usr/bin/pip3`
+* 更改动态链接库的搜索路径
+`vim /etc/ld.so.conf`
+添加 `/usr/local/python311/lib`
 * 安装numpy库 `python3 -m pip install numpy`
 
 # 第三步：部署ob
@@ -62,6 +69,8 @@ sudo apt-get install git wget rpm rpm2cpio cpio make build-essential binutils m4
 `cp ${ob source dir}/build_debug/src/observer/observer /root/.obd/repository/oceanbase-ce/${version}/${sequence}/bin/observer`
 * 重新启动oceanbase数据库`obd cluster start obtest`
 * 连接数据库`obclient -h<IP> -P<PORT> -uroot@sys -p`
+(注：可以将ob devtools目录下的开发工具加入环境变量中，可供centos7等低版本的linux系统使用，节省配置环境的时间)
+`export PATH=$PATH:/ob/oceanbase_PyUdf-OB4.1_PyUdf/deps/3rd/usr/local/oceanbase/devtools/bin`
 
 # 第五步：准备VScode开发环境
 参考文档：[VScode远程连接docker容器](https://blog.csdn.net/weixin_43287494/article/details/120221470)
