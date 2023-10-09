@@ -39,7 +39,7 @@ sudo apt-get install git wget rpm rpm2cpio cpio make build-essential binutils m4
 
 # 第三步：部署ob
 参考文档：[OceanBase官方文档](https://www.oceanbase.com/docs/community-obd-cn-10000000001690026)
-* 下载all-in-one安装包(出于兼容性，建议v4.1.0_CE版本)，传输到容器中
+* 下载all-in-one安装包(出于兼容性，建议v4.1.0_CE_BP2版本)，传输到容器中
 *  解压并安装  
 `tar -xzf oceanbase-all-in-one-*.tar.gz`  
 `cd oceanbase-all-in-one/bin/`  
