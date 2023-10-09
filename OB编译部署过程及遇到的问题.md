@@ -61,15 +61,18 @@ sudo apt-get install git wget rpm rpm2cpio cpio make build-essential binutils m4
 # 第四步：编译ob源码
 * 下载oceanbase4.1源代码并传输到容器中，解压
 * 编译`bash build.sh debug --init --make -j N`
+
 (注：`-j N`中N为编译过程中启用的线程数，应cpu核数较多时应加以限制，否则可能因内存不足导致编译失败)
 * 进入生成的debug构建目录`cd build_debug`
 * 进行构建`make -j observer`
 * 查看构建产物`stat src/observer/observer`
-* 替换observer(替换前最好先备份原版的observer）   
+* 替换observer(替换前最好先备份原版的observer）
+
 `cp ${ob source dir}/build_debug/src/observer/observer /root/.obd/repository/oceanbase-ce/${version}/${sequence}/bin/observer`
 * 重新启动oceanbase数据库`obd cluster start obtest`
 * 连接数据库`obclient -h<IP> -P<PORT> -uroot@sys -p`
 (注：可以将ob devtools目录下的开发工具加入环境变量中，可供centos7等低版本的linux系统使用，节省配置环境的时间)
+
 `export PATH=$PATH:/ob/oceanbase_PyUdf-OB4.1_PyUdf/deps/3rd/usr/local/oceanbase/devtools/bin`
 
 # 第五步：准备VScode开发环境
