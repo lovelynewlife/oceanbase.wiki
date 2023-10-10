@@ -5,10 +5,10 @@ OB开发环境镜像上传了dockerhub管理：
 
 Centos7 Environment
 ```bash
-docker pull zcylovelynewlife/ob_env_centos7:v1
+docker pull zcylovelynewlife/ob_env_centos7:v2
 ```
 Ubuntu20.04 Environment(Recommended)
 ```bash
-docker pull zcylovelynewlife/ob_env_ubuntu2004:v1
+docker pull zcylovelynewlife/ob_env_ubuntu2004:v2
 ```
 统一了all-in-one版本，目前镜像/root目录下已经下载了all-in-one安装包，只需要根据提示安装即可。
