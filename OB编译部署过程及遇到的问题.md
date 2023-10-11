@@ -1,5 +1,5 @@
 # 第一步：构建docker容器
-* 创建容器 `docker run -itd --name basic -d centos:7`
+* 创建容器 `docker run -itd --name basic -d centos:7 --privileged=true`
 * 进入容器 `docker exec -it base /bin/bash`
 * 安装常用工具 net-tools, vim, openssh-server, iproute, zip, unzip
 * 安装编译工具 git wget rpm* cpio make glibc-devel glibc-headers binutils m4
@@ -24,9 +24,9 @@ sudo apt-get install git wget rpm rpm2cpio cpio make build-essential binutils m4
 ```bash
 ./configure --prefix=/usr/local/python311 --enable-shared --with-openssl=/usr/local/openssl
 ``` 
-指定安装路径 --enable-shared 创建动态链接库（**必须有**）--with-openssl（指定openssl库安装所在的目录，未联网环境下可以忽略）
+指定安装路径 --enable-shared 创建动态链接库（**必须有**）--enable-optimizations（可选，加速运行及构建速度）
 
-不能使用 --enable-optimizations编译选项，会造成OB内存释放异常。
+不能使用 --with-openssl编译选项，会造成OB内存释放异常，因此需要手动下载.whl安装python包。
 
 * 编译 `make -j`
 * 安装 `make install`
@@ -85,12 +85,12 @@ sudo apt-get install git wget rpm rpm2cpio cpio make build-essential binutils m4
 * 修改配置文件`vim /etc/ssh/sshd_config`  
 添加一行 `PermitRootLogin yes`
 * 设置root密码 `passwd`
-* 重启ssh服务 `service sshd restart`
+* 重启ssh服务 `service sshd restart` / `systemctl restart sshd`
 * 查看ssh服务状态 `service sshd status`
 * 在VScode中安装拓展程序Remote-SSH，修改config文件，连接docker
 
 # 可能遇到的问题
-1. python编译时openssl模块失败->numpy库下载失败
+1. python编译时openssl模块失败->numpy库下载失败 （暂时不可用，需要手动下载numpy包）
 ![1690894000263-2fbdd4ba-0f04-4b85-b988-d4d3c52ab265](https://github.com/lovelynewlife/oceanbase/assets/100759349/bd075525-2418-41bb-81bf-b460e9faea33)
 解决方案：可能需要手动下载并编译更新版本的openssl，可参考 https://www.cnblogs.com/lemon-le/p/13419429.html  
   
