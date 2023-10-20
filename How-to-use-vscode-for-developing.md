@@ -207,7 +207,9 @@
 
 <img width="673" alt="截屏2023-10-19 21 05 56" src="https://github.com/lovelynewlife/oceanbase/assets/64165279/7f131338-b423-4b5a-90ae-3eac336557a6">
 
-启动成功后在src/sql/ob_sql.cpp的generate_stmt方法中添加条件断点，设置条件为 context.cur_sql_.data_length_==11 
+启动成功后可以在执行环境上下文变量中找到可以标识自己执行的sql的特殊变量，以此为基础添加条件变量，下面将以执行 show tables； 为例。
+
+在src/sql/ob_sql.cpp的generate_stmt方法中添加条件断点，设置条件为 context.cur_sql_.data_length_==11 
 
 <img width="726" alt="截屏2023-10-20 10 23 47" src="https://github.com/lovelynewlife/oceanbase/assets/64165279/66802b76-cb40-4169-9491-5e5aa00ffdae">
 
