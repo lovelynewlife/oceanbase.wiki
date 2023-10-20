@@ -199,5 +199,31 @@
 ![image](https://github.com/lovelynewlife/oceanbase/assets/46183740/4383d060-d4f5-44d8-bf0c-a3d15b555b8d)
 * 上方为功能区;
 * 下方为调试入口，右边选择target.
+
+## 如何通过打条件断点的方式对用户执行sql语句进行捕获
+由于ob会在后台多线程执行一些随机的sql语句，所以如果直接使用普通的断点很难捕获到用户自己想要执行的sql语句，这里可以使用条件断点的方式对捕获的条件加以限制。具体步骤如下。
+
+首先在连接ob数据库之后通过gdb attach的方式启动调试。
+
+<img width="673" alt="截屏2023-10-19 21 05 56" src="https://github.com/lovelynewlife/oceanbase/assets/64165279/7f131338-b423-4b5a-90ae-3eac336557a6">
+
+启动成功后在src/sql/ob_sql.cpp的generate_stmt方法中添加条件断点，设置条件为 context.cur_sql_.data_length_==11 
+
+<img width="726" alt="截屏2023-10-20 10 23 47" src="https://github.com/lovelynewlife/oceanbase/assets/64165279/66802b76-cb40-4169-9491-5e5aa00ffdae">
+
+然后在obclient中执行sql show tables；即可捕获该sql，查看context.spm_ctx_.bl_key_.db_id_的值即为执行该sql的数据库id。
+
+<img width="676" alt="截屏2023-10-20 10 28 46" src="https://github.com/lovelynewlife/oceanbase/assets/64165279/4d64b89b-1350-4c9a-bf78-b8e13c3129fd">
+
+后续在调试时设置关于数据库id的断点即可捕获自己执行的sql语句。
+
+<img width="765" alt="截屏2023-10-20 10 32 14" src="https://github.com/lovelynewlife/oceanbase/assets/64165279/21f70912-c874-4bbc-9720-a16c43e7f34a">
+
+
+
+
+
+
+
 ## 参考文档
 [Cmake Tools](https://github.com/microsoft/vscode-cmake-tools/blob/main/docs/README.md)
