@@ -1,5 +1,3 @@
-# Python UDF的创建、使用和删除过程
-
 完成Python UDF Metadata Management的更新后，目前使用和测试Python UDF不必要重新进行OB的编译，而是通过SQL语句在系统内完成创建和使用。
 
 以下三个部分将展示Python UDF在创建、使用和删除时所需要使用的SQL语法，及相应实现效果。
@@ -50,7 +48,7 @@ CREATE PYTHON_UDF test_efficiency(arg INTEGER) RETURNS INTEGER {"import numpy as
 
 目前尚未实现对Python Code的检查过程，因此在编写时需要注意正确性。
 
-# Python UDF的使用
+## Python UDF的使用
 
 使用Python UDF的过程与使用普通UDF或内建函数是比较相似的，区别在于使用PREDICT作为关键字，声明目前使用是Python UDF。
 
@@ -62,7 +60,7 @@ SELECT srch_id, prop_id, PREDICT test_efficiency(srch_saturday_night_bool) AS te
 
 使用过程中需要注意的是，PREDICT已经作为关键字被使用，因此列名、别名和表面需避免使用PREDICT。
 
-# Python UDF的删除
+## Python UDF的删除
 
 删除Python UDF的语法与删除普通UDF、删除表类似：
 
