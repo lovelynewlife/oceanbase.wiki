@@ -8,14 +8,14 @@
 
 ```bash
 CREATE TABLE test_model(tenant_id INT,udf_id INT,name VARCHAR(50) PRIMARY KEY,arg_num INT,arg_names text,arg_types text,ret INT,pycall text,schema_version BIGINT);
-```bash
+```
 
 ## Python UDF的创建
 
 创建Python UDF的SQL语法与创建存储过程或普通UDF的语法比较类似：
 ```bash
 CREATE PYTHON UDF $udf_name ($arg $arg_type, ...) RETURNS $ret_type { $python_code }; 
-```bash
+```
 
 目前的arg type与ret type支持STRING, INTEGER, REAL三种类型，分别为字符串、整数与浮点数。
 
@@ -44,7 +44,7 @@ CREATE PYTHON_UDF test_efficiency(arg INTEGER) RETURNS INTEGER {"import numpy as
 \n\t\tf.write('ms:{0}\\r\\n'.format(1000 * (finish - start)))
 \n\t\tf.close()
 \n\treturn arg\0" };
-```bash
+```
 
 此处使用了\n \t \0，明确Python代码间的换行与缩进，以及指定字符串末尾。
 
@@ -58,7 +58,7 @@ CREATE PYTHON_UDF test_efficiency(arg INTEGER) RETURNS INTEGER {"import numpy as
 
 ```bash
 SELECT srch_id, prop_id, PREDICT test_efficiency(srch_saturday_night_bool) AS testing FROM expedia_data_q1;
-```bash
+```
 
 使用过程中需要注意的是，PREDICT已经作为关键字被使用，因此列名、别名和表面需避免使用PREDICT。
 
@@ -68,6 +68,6 @@ SELECT srch_id, prop_id, PREDICT test_efficiency(srch_saturday_night_bool) AS te
 
 ```bash
 DROP PYTHON_UDF test_efficiency;
-```bash
+```
 
 该SQL将之前创建的Python UDF 'test_efficiency'删除。
