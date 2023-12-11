@@ -2,10 +2,10 @@
 
 以下三个部分将展示Python UDF在创建、使用和删除时所需要使用的SQL语法，及相应实现效果。
 
-需要注意的是，目前尚未实现对于系统表的创建，因此在使用Python UDF前，需要在oceanbase数据库下创建Python UDF元信息表：
-
+现已实现了对OceanBase Python UDF元信息系统表的自动创建，无需在oceanbase数据库下手动创建。
+如果显示该表不存在，则需要使用obd命令重新部署OceanBase server。
 ```bash
-CREATE TABLE test_model(tenant_id INT,udf_id INT,name VARCHAR(50) PRIMARY KEY,arg_num INT,arg_names text,arg_types text,ret INT,pycall text,schema_version BIGINT);
+obd cluster redeploy $cluster_name 
 ```
 
 ## Python UDF的创建
