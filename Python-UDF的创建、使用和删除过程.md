@@ -12,7 +12,7 @@ obd cluster redeploy $cluster_name
 
 创建Python UDF的SQL语法与创建存储过程或普通UDF的语法比较类似：
 ```bash
-CREATE PYTHON UDF $udf_name ($arg $arg_type, ...) RETURNS $ret_type { $python_code }; 
+CREATE PYTHON_UDF $udf_name ($arg $arg_type, ...) RETURNS $ret_type { $python_code }; 
 ```
 
 目前的arg type与ret type支持STRING, INTEGER, REAL三种类型，分别为字符串、整数与浮点数。
