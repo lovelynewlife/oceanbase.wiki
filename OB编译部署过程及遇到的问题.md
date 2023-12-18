@@ -26,7 +26,7 @@ sudo apt-get install git wget rpm rpm2cpio cpio make build-essential binutils m4
 ``` 
 指定安装路径 --enable-shared 创建动态链接库（**必须有**）--enable-optimizations（可选，加速运行及构建速度）
 
-不能使用 --with-openssl编译选项，会造成OB内存释放异常，因此需要手动下载.whl安装python包。
+不能使用 --with-openssl编译选项，会造成OB内存释放异常，因此安装外部库（numpy, sklearn等）需要手动下载.whl文件,再通过pip进行本地安装。
 
 * 编译 `make -j`
 * 安装 `make install`
