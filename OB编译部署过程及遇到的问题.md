@@ -22,7 +22,7 @@ sudo apt-get install git wget rpm rpm2cpio cpio make build-essential binutils m4
 * 切换目录`cd Python-3.11.4`
 * 配置编译选项  
 ```bash
-./configure --prefix=/usr/local/python311 --enable-shared --with-openssl=/usr/local/openssl
+./configure --prefix=/usr/local/python311 --enable-shared --enable-optimizations
 ``` 
 指定安装路径 --enable-shared 创建动态链接库（**必须有**）--enable-optimizations（可选，加速运行及构建速度）
 
