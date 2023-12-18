@@ -44,6 +44,18 @@ CREATE PYTHON_UDF test_efficiency(arg INTEGER) RETURNS INTEGER {"import numpy as
 \n\treturn arg\0" };
 ```
 
+无文件写入版本
+```bash
+CREATE PYTHON_UDF test_efficiency(arg INTEGER) RETURNS INTEGER {"import numpy as np
+\ndef pyinitial():
+\n\tpass
+\ndef pyfun(*args):
+\n\tm1 = np.random.randint(0,10,(100,100))
+\n\tm2 = np.random.randint(0,10,(100,100))
+\n\tnp.matmul(m1, m2)
+\n\treturn args[0]\0" };
+```
+
 此处使用了\n \t \0，明确Python代码间的换行与缩进，以及指定字符串末尾。
 
 目前尚未实现对Python Code的检查过程，因此在编写时需要注意正确性。
