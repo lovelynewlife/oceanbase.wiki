@@ -72,6 +72,7 @@ sudo apt-get install git wget rpm rpm2cpio cpio make build-essential binutils m4
 * 连接数据库`obclient -h<IP> -P<PORT> -uroot@sys -p`
 * (注：可以将ob devtools目录下的开发工具加入环境变量中，可供centos7等低版本的linux系统使用，节省配置环境的时间)
 `export PATH=$PATH:/ob/oceanbase_PyUdf-OB4.1_PyUdf/deps/3rd/usr/local/oceanbase/devtools/bin`
+* (注：目前在OB目录下的replaceOb.sh脚本可以自动化运行第四步，命令为./replaceOb.sh {debug/release} 。替换目标所在地址可以在脚本内进行修改。)
 
 # 第五步：准备VScode开发环境
 参考文档：[VScode远程连接docker容器](https://blog.csdn.net/weixin_43287494/article/details/120221470)
