@@ -57,6 +57,7 @@ CREATE PYTHON_UDF test_efficiency(arg INTEGER) RETURNS INTEGER {"import numpy as
 ```
 
 此处使用了\n \t \0，明确Python代码间的换行与缩进，以及指定字符串末尾。
+
 （现版本测试发现OceanBase能正确处理换行与Tab缩进，无需手动写\n \t）
 
 目前尚未实现对Python Code的检查过程，因此在编写时需要注意正确性。
