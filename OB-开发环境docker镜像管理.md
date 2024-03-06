@@ -11,4 +11,12 @@ Ubuntu20.04 Environment(Recommended)
 ```bash
 docker pull zcylovelynewlife/ob_env_ubuntu2004:v2
 ```
+
+docker部署命令
+
+```bash
+docker run -itd --name centos4ob --privileged=true -p 3022:22 -d zcylovelynewlife/ob_env_centos7:v2 /bin/bash "while true;do echo hello world;sleep 10;done"
+docker run -itd --name ubuntu4ob --privileged=true -p 3023:23 -d zcylovelynewlife/ob_env_ubuntu2004:v2 /bin/bash "while true;do echo hello world;sleep 10;done"
+```
+
 统一了all-in-one版本，目前镜像/root目录下已经下载了all-in-one安装包，只需要根据提示安装即可。
