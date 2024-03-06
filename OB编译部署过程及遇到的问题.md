@@ -142,6 +142,6 @@ source /opt/rh/devtoolset-9/enable
 
 5. 在debian/ubuntu环境下编译部署OceanBase后，使用obclient键入命令时backspace异常问题
 
-closed issue：`https://github.com/oceanbase/oceanbase/issues/1787`
+closed issue：(https://github.com/oceanbase/oceanbase/issues/1787)
 
-解决方案：参考[https://zhuanlan.zhihu.com/p/678874871]，重新编译并替换原有obclient
+解决方案：参考(https://zhuanlan.zhihu.com/p/678874871)，重新编译并替换原有obclient
