@@ -144,4 +144,4 @@ source /opt/rh/devtoolset-9/enable
 
 closed issue：`https://github.com/oceanbase/oceanbase/issues/1787`
 
-解决方案：参考`https://zhuanlan.zhihu.com/p/678874871`，重新编译并替换原有obclient
+解决方案：参考[https://zhuanlan.zhihu.com/p/678874871]，重新编译并替换原有obclient
