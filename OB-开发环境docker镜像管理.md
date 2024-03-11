@@ -5,11 +5,11 @@ OB开发环境镜像上传了dockerhub管理：
 
 Centos7 Environment
 ```bash
-docker pull zcylovelynewlife/ob_env_centos7:v2
+docker pull zcylovelynewlife/ob_env_centos7:v3
 ```
 Ubuntu20.04 Environment(Recommended)
 ```bash
-docker pull zcylovelynewlife/ob_env_ubuntu2004:v2
+docker pull zcylovelynewlife/ob_env_ubuntu2004:v3
 ```
 
 docker部署命令
