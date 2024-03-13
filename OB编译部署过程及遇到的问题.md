@@ -59,7 +59,7 @@ sudo apt-get install git wget rpm rpm2cpio cpio make build-essential binutils m4
 * 停止运行中的集群`obd cluster stop obtest`
 
 # 第四步：编译ob源码
-* 下载oceanbase4.1源代码并传输到容器中，解压
+* 下载oceanbase4.1源代码并传输到容器中，解压（这里使用git clone时要添加 --recursive 参数，以便将所有依赖的submodule都拉下来）
 * 编译`bash build.sh debug --init --make -j N`
 (注：`-j N`中N为编译过程中启用的线程数，应cpu核数较多时应加以限制，否则可能因内存不足导致编译失败)
 * 进入生成的debug构建目录`cd build_debug`
