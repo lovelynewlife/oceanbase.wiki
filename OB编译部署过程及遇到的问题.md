@@ -108,6 +108,8 @@ ln -s /usr/local/openssl/include/openssl /usr/include/openssl
 echo "/usr/local/openssl/lib" >> /etc/ld.so.conf  
 ldconfig
 ``` 
+注：目前版本不能使用 --with-openssl编译选项，会造成OB内存释放异常，因此安装外部库（numpy, sklearn等）需要手动下载.whl文件,再通过pip进行本地安装。
+
 
 2. 更换observer后启动obtest实例失败&python3 pip install numpy失败  
 参考文档：[error while loading shared libraries: libpython3.7m.so.1.0: cannot open shared object file](https://blog.csdn.net/nibonnn/article/details/103999157)
